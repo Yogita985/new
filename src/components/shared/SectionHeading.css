@@ -1,0 +1,15 @@
+.section-heading {
+    margin-bottom: 64px;
+}
+
+.section-heading--center {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.section-heading--center .section-subtitle {
+    margin-left: auto;
+    margin-right: auto;
+}

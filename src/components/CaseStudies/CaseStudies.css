@@ -1,0 +1,202 @@
+/* ============================================================
+   CASE STUDIES — DEEP DIVES
+   ============================================================ */
+
+.case-studies {
+    position: relative;
+}
+
+.cs-layout {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 28px;
+    margin-top: 56px;
+    align-items: start;
+}
+
+/* ---- Tabs ---- */
+.cs-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: sticky;
+    top: calc(var(--nav-height) + 20px);
+}
+
+.cs-tab {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 20px;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    text-align: left;
+    color: var(--text-muted);
+    transition: border-color 0.3s var(--ease-out-expo), color 0.3s var(--ease-out-expo),
+        background 0.3s var(--ease-out-expo), transform 0.3s var(--ease-out-expo);
+    overflow: hidden;
+}
+
+.cs-tab:hover {
+    transform: translateX(6px);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.cs-tab--active {
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--text);
+}
+
+.cs-tab-index {
+    font-size: 0.78rem;
+    font-weight: 700;
+    opacity: 0.7;
+}
+
+.cs-tab-title {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.96rem;
+    flex: 1;
+}
+
+.cs-tab-bar {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    transform: scaleY(0);
+    transform-origin: center;
+    transition: transform 0.3s var(--ease-out-expo);
+}
+
+.cs-tab--active .cs-tab-bar {
+    transform: scaleY(1);
+}
+
+/* ---- Panel ---- */
+.cs-panel-wrap {
+    position: relative;
+    min-height: 480px;
+}
+
+.cs-panel {
+    position: relative;
+    padding: 32px 30px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.cs-panel-glow {
+    position: absolute;
+    top: -40%;
+    right: -30%;
+    width: 70%;
+    height: 70%;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.16;
+    pointer-events: none;
+}
+
+.cs-panel-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 2;
+}
+
+.cs-panel-badge {
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    padding: 5px 12px;
+    border: 1px solid;
+    border-radius: 100px;
+}
+
+.cs-panel-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+/* ---- Steps ---- */
+.cs-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    position: relative;
+    z-index: 2;
+}
+
+.cs-step {
+    padding: 16px 18px;
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    transition: border-color 0.3s var(--ease-out-expo), background 0.3s var(--ease-out-expo);
+}
+
+.cs-step:hover {
+    border-color: var(--border-strong);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.cs-step-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.cs-step-num {
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.cs-step-label {
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.cs-step-text {
+    font-size: 0.92rem;
+    color: var(--text);
+    line-height: 1.7;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 860px) {
+    .cs-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .cs-tabs {
+        position: relative;
+        top: 0;
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 6px;
+    }
+
+    .cs-tab {
+        flex: 0 0 auto;
+        min-width: 220px;
+    }
+}
+
+@media (max-width: 560px) {
+    .cs-panel {
+        padding: 24px 20px;
+    }
+
+    .cs-panel-title {
+        font-size: 1.2rem;
+    }
+}

@@ -1,0 +1,184 @@
+.certificates {
+    padding: var(--space-section) 0;
+    position: relative;
+}
+
+.cert-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 56px;
+}
+
+/* ---------- Card ---------- */
+.cert-card {
+    --rx: 0deg;
+    --ry: 0deg;
+    position: relative;
+    perspective: 1000px;
+}
+
+.cert-card-glow {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-md);
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%),
+            var(--cert-color, var(--accent-primary)),
+            transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+    filter: blur(28px);
+}
+
+.cert-card:hover .cert-card-glow {
+    opacity: 0.35;
+}
+
+.cert-card-inner {
+    position: relative;
+    height: 100%;
+    padding: 28px 24px 24px;
+    border-radius: var(--radius-md);
+    background: var(--glass);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    overflow: hidden;
+    transform: rotateX(var(--rx)) rotateY(var(--ry));
+    transition: transform 0.2s ease, border-color 0.3s ease;
+    transform-style: preserve-3d;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.cert-card:hover .cert-card-inner {
+    border-color: color-mix(in srgb, var(--cert-color, var(--accent-primary)) 45%, transparent);
+}
+
+/* subtle holographic sheen */
+.cert-card-inner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg,
+            transparent 30%,
+            color-mix(in srgb, var(--cert-color, var(--accent-primary)) 8%, transparent) 50%,
+            transparent 70%);
+    pointer-events: none;
+}
+
+/* ---------- Seal ---------- */
+.cert-seal {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    color: var(--cert-color, var(--accent-primary));
+    margin-bottom: 18px;
+    filter: drop-shadow(0 0 12px color-mix(in srgb, var(--cert-color, var(--accent-primary)) 60%, transparent));
+}
+
+.cert-seal-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px dashed color-mix(in srgb, var(--cert-color, var(--accent-primary)) 50%, transparent);
+    animation: spin-slow 14s linear infinite;
+}
+
+.cert-seal-ring::after {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--cert-color, var(--accent-primary)) 25%, transparent);
+}
+
+/* ---------- Verified badge ---------- */
+.cert-verified {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    color: color-mix(in srgb, var(--cert-color, var(--accent-primary)) 90%, white);
+    padding: 4px 10px;
+    border-radius: 100px;
+    border: 1px solid color-mix(in srgb, var(--cert-color, var(--accent-primary)) 35%, transparent);
+    background: color-mix(in srgb, var(--cert-color, var(--accent-primary)) 8%, transparent);
+    margin-bottom: 16px;
+}
+
+/* ---------- Year stamp ---------- */
+.cert-year-stamp {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: color-mix(in srgb, var(--cert-color, var(--accent-primary)) 80%, white);
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--cert-color, var(--accent-primary)) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--cert-color, var(--accent-primary)) 25%, transparent);
+}
+
+/* ---------- Title & issuer ---------- */
+.cert-title {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--text-primary);
+    margin: 0 0 12px;
+    min-height: 2.7em;
+}
+
+.cert-issuer {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    margin-bottom: 18px;
+}
+
+.cert-issuer-icon {
+    font-size: 11px;
+    color: color-mix(in srgb, var(--cert-color, var(--accent-primary)) 80%, white);
+}
+
+/* ---------- Ribbon ---------- */
+.cert-ribbon {
+    margin-top: auto;
+    width: 100%;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+}
+
+.cert-ribbon-text {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    color: var(--text-tertiary);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 980px) {
+    .cert-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+    .cert-grid {
+        grid-template-columns: 1fr;
+    }
+}

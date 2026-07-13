@@ -1,0 +1,161 @@
+/* ============================================================
+   TOOLS — BENTO GRID
+   ============================================================ */
+
+.tools {
+    position: relative;
+}
+
+.tools-bento {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 160px;
+    gap: 18px;
+    margin-top: 56px;
+}
+
+/* ---- Tile ---- */
+.tool-tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 18px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition: border-color 0.4s var(--ease-out-expo), box-shadow 0.4s var(--ease-out-expo);
+}
+
+.tool-tile:hover {
+    border-color: var(--border-strong);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+.tool-tile--big {
+    grid-column: span 2;
+    grid-row: span 2;
+    justify-content: center;
+}
+
+/* radial color wash */
+.tool-tile-glow {
+    position: absolute;
+    inset: 0;
+    opacity: 0.08;
+    pointer-events: none;
+    transition: opacity 0.4s var(--ease-out-expo);
+}
+
+.tool-tile:hover .tool-tile-glow {
+    opacity: 0.2;
+}
+
+/* index badge (top-left) */
+.tool-tile-index {
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    opacity: 0.55;
+    z-index: 2;
+}
+
+/* ---- Icon ---- */
+.tool-tile-icon {
+    font-size: 2.2rem;
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 0 12px currentColor);
+    transition: transform 0.4s var(--ease-out-expo);
+}
+
+.tool-tile--big .tool-tile-icon {
+    font-size: 3.4rem;
+}
+
+.tool-tile:hover .tool-tile-icon {
+    transform: scale(1.15) rotate(-6deg);
+}
+
+/* ---- Meta: name + category ---- */
+.tool-tile-meta {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.tool-tile-name {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--text);
+}
+
+.tool-tile--big .tool-tile-name {
+    font-size: 1.2rem;
+}
+
+.tool-tile-category {
+    font-size: 0.58rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.85;
+}
+
+/* description shown on big tiles */
+.tool-tile-desc {
+    position: relative;
+    z-index: 2;
+    margin-top: 4px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-align: center;
+    max-width: 220px;
+}
+
+/* status dot (top-right) */
+.tool-tile-dot {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    box-shadow: 0 0 10px currentColor;
+    z-index: 2;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 860px) {
+    .tools-bento {
+        grid-template-columns: repeat(3, 1fr);
+        grid-auto-rows: 140px;
+    }
+
+    .tool-tile--big {
+        grid-column: span 2;
+        grid-row: span 1;
+    }
+}
+
+@media (max-width: 560px) {
+    .tools-bento {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 130px;
+        gap: 12px;
+    }
+
+    .tool-tile--big {
+        grid-column: span 2;
+    }
+
+    .tool-tile-icon {
+        font-size: 1.8rem;
+    }
+}

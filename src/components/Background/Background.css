@@ -1,0 +1,82 @@
+.bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.bg-base {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 20% 0%, rgba(0, 229, 255, 0.08), transparent 50%),
+        radial-gradient(ellipse at 80% 100%, rgba(123, 97, 255, 0.08), transparent 50%),
+        var(--bg-primary);
+}
+
+.bg-blob {
+    position: absolute;
+    width: 50vw;
+    height: 50vw;
+    max-width: 700px;
+    max-height: 700px;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.35;
+    will-change: transform;
+}
+
+.bg-blob--cyan {
+    top: -10%;
+    left: -5%;
+    background: radial-gradient(circle, #00e5ff, transparent 70%);
+}
+
+.bg-blob--green {
+    bottom: -15%;
+    right: -10%;
+    background: radial-gradient(circle, #14f195, transparent 70%);
+}
+
+.bg-blob--purple {
+    top: 40%;
+    left: 50%;
+    background: radial-gradient(circle, #7b61ff, transparent 70%);
+}
+
+.bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at 50% 40%, #000 0%, transparent 80%);
+    animation: bg-grid-pan 40s linear infinite;
+}
+
+@keyframes bg-grid-pan {
+    to {
+        background-position: 60px 60px;
+    }
+}
+
+.bg-scanline {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(0deg,
+            transparent 0,
+            transparent 3px,
+            rgba(0, 229, 255, 0.03) 3px,
+            rgba(0, 229, 255, 0.03) 4px);
+}
+
+.bg-point {
+    position: absolute;
+    border-radius: 50%;
+}
+
+.bg-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 50%, transparent 50%, rgba(5, 8, 22, 0.7) 100%);
+}
